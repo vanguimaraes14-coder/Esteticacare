@@ -20,7 +20,7 @@ document.getElementById("formAgendamento").addEventListener("submit", async func
 
   try {
     if (typeof API_BASE_URL !== 'undefined') {
-      await apiRequest('/agendamentos', 'POST', { nome, telefone, procedimento, data });
+      await apiRequest('/api/agendamentos', 'POST', { nome, telefone, procedimento, data });
     }
     mensagemEl.textContent = nome + ", seu agendamento foi registrado com sucesso!";
     mensagemEl.style.color = "green";
