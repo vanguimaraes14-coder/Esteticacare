@@ -1,4 +1,9 @@
-function mostrarMensagem() {
+const API_BASE_URL = 'https://esteticacare-1.onrender.com';
+async function apiRequest(path, method, body) {
+  const res = await fetch(API_BASE_URL + path, { method: method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!res.ok) throw new Error('Erro no servidor');
+  return res.json().catch(() => ({}));
+}function mostrarMensagem() {
   document.getElementById("agendamento").scrollIntoView({ behavior: "smooth" });
 }
 
