@@ -14,7 +14,7 @@ button:hover { opacity: .85; }
 .secao { padding: 55px 10%; text-align: center; }
 .secao h2 { margin-bottom: 30px; font-size: 30px; color: #b05c7a; }
 .cards { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
-.card, .tratamento { background: white; padding: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 10px; text-align: center; }
+.card, .tratamento { background: white; padding: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 10px; text-align: center; width: 250px; flex: none; }
 .card img { width: 100% !important; height: 85px !important; object-fit: cover; }
 .card h3, .tratamento h3 { color: #8B4513; margin: 10px 0 5px; }
 .card p, .tratamento p { color: #555; font-size: 14px; line-height: 1.4; }
