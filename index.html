@@ -30,13 +30,34 @@
    <section id="procedimentos" class="secao">
   <h2>Procedimentos</h2>
   <div class="cards">
-    <article class="card">
-      <img src="imagens/limpeza.jpg" alt="Limpeza de Pele">
-      <h3>Limpeza de Pele</h3>
-    </article>
-    <article class="card">
-      <img src="imagens/harmonizacao.jpg" alt="Harmonização">
-      <h3>Harmonização Facial</h3>
+    <article class="card" onclick="abrirProcedimento('limpeza')" style="cursor:pointer;">
+  <img src="imagens/limpeza.jpg" alt="Limpeza de Pele">
+  <h3>Limpeza de Pele</h3>
+  <p>Clique para ver valor</p>
+</article>
+<article class="card" onclick="abrirProcedimento('harmonizacao')" style="cursor:pointer;">
+  <img src="imagens/harmonizacao.jpg" alt="Harmonização">
+  <h3>Harmonização Facial</h3>
+  <p>Clique para ver valor</p>
+</article>
+<article class="card" onclick="abrirProcedimento('massagem')" style="cursor:pointer;">
+  <img src="imagens/massagem.jpg" alt="Massagem">
+  <h3>Massagem Relaxante</h3>
+  <p>Clique para ver valor</p>
+</article>
+</div>
+
+<div id="caixa-valor" style="display:none; border:1px solid #e8a0b4; padding:20px; border-radius:12px; margin-top:20px; background:#fff5f7; text-align:left;">
+  <h3 id="titulo-procedimento"></h3>
+  <p id="descricao-procedimento"></p>
+  <label>Valor R$:</label><br>
+  <input type="number" id="input-valor" style="padding:8px; width:90%;"><br><br>
+  <label>Duração (min):</label><br>
+  <input type="number" id="input-duracao" style="padding:8px; width:90%;"><br><br>
+  <button onclick="salvarValor()" style="background:#d63384; color:white; border:none; padding:10px 20px; border-radius:8px;">Salvar valor</button>
+  <button onclick="fecharCaixa()" style="background:#ccc; border:none; padding:10px 20px; border-radius:8px;">Fechar</button>
+  <p id="mensagem-salvo" style="color:green; font-weight:bold;"></p>
+</div>
     </article>
     <article class="card">
       <img src="imagens/massagem.jpg" alt="Massagem">
@@ -79,6 +100,33 @@ Agende também pelo WhatsApp:<br>
   </main>
 
   <footer>© 2026 EstéticaCare - Projeto Integrador II</footer>
-  <script src="js/script.js"></script>
-</body>
-</html>
+  103 <script src="js/script.js"></script>
+<script>
+let procedimentoAtual = "";
+const dados = {
+  limpeza: { titulo: "Limpeza de Pele", descricao: "Limpeza profunda, extração e hidratação.", valor: 120, duracao: 60 },
+  harmonizacao: { titulo: "Harmonização Facial", descricao: "Realce dos traços e simetria facial.", valor: 350, duracao: 90 },
+  massagem: { titulo: "Massagem Relaxante", descricao: "Alívio de tensão e relaxamento total.", valor: 150, duracao: 50 }
+};
+function abrirProcedimento(tipo) {
+  procedimentoAtual = tipo;
+  document.getElementById("caixa-valor").style.display = "block";
+  document.getElementById("titulo-procedimento").innerText = dados[tipo].titulo;
+  document.getElementById("descricao-procedimento").innerText = dados[tipo].descricao;
+  document.getElementById("input-valor").value = dados[tipo].valor;
+  document.getElementById("input-duracao").value = dados[tipo].duracao;
+  document.getElementById("mensagem-salvo").innerText = "";
+}
+function salvarValor() {
+  let novoValor = document.getElementById("input-valor").value;
+  let novaDuracao = document.getElementById("input-duracao").value;
+  dados[procedimentoAtual].valor = novoValor;
+  dados[procedimentoAtual].duracao = novaDuracao;
+  document.getElementById("mensagem-salvo").innerText = "Valor salvo! " + dados[procedimentoAtual].titulo + " - R$ " + novoValor + " - " + novaDuracao + " min";
+}
+function fecharCaixa() {
+  document.getElementById("caixa-valor").style.display = "none";
+}
+</script>
+105 </body>
+106 </html>
