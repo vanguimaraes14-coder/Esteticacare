@@ -95,35 +95,37 @@ Agende também pelo WhatsApp:<br>
       </div>
     </section>
   <section id="procedimentos">
+<section id="procedimentos">
   <h2 style="color:#C65D7B; text-align:center;">Procedimentos e Valores</h2>
   <div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center;">
 
     <div style="border:1px solid #eee; border-radius:12px; padding:15px; width:220px; text-align:center;">
       <h3>Limpeza de Pele</h3>
-      <p>R$ 120,00 - 60 min</p>
-      <button onclick="abrirProcedimento('limpeza')">Editar Valor</button>
-    <p>R$ 120,00 - 60 min</p>
+      <button onclick="document.getElementById('detalhe-limpeza').style.display = document.getElementById('detalhe-limpeza').style.display === 'none' ? 'block' : 'none'">Ver Valores</button>
+      <div id="detalhe-limpeza" style="display:none; margin-top:10px;">
+        <p><b>R$ 120,00</b> - 60 min</p>
+        <p>Limpeza profunda, extração e hidratação.</p>
+      </div>
+    </div>
 
     <div style="border:1px solid #eee; border-radius:12px; padding:15px; width:220px; text-align:center;">
       <h3>Harmonização Facial</h3>
-      <p>R$ 850,00 - 90 min</p>
-      <button onclick="abrirProcedimento('harmonizacao')">Editar Valor</button>
-    <p>R$ 850,00 - 90 min</p>
+      <button onclick="document.getElementById('detalhe-harmonizacao').style.display = document.getElementById('detalhe-harmonizacao').style.display === 'none' ? 'block' : 'none'">Ver Valores</button>
+      <div id="detalhe-harmonizacao" style="display:none; margin-top:10px;">
+        <p><b>R$ 850,00</b> - 90 min</p>
+        <p>Preenchimento e contorno facial.</p>
+      </div>
+    </div>
 
     <div style="border:1px solid #eee; border-radius:12px; padding:15px; width:220px; text-align:center;">
       <h3>Massagem Relaxante</h3>
-      <p>R$ 150,00 - 60 min</p>
-      <button onclick="abrirProcedimento('massagem')">Editar Valor</button>
-    <p>R$ 150,00 - 60 min</p>
-  </div>
+      <button onclick="document.getElementById('detalhe-massagem').style.display = document.getElementById('detalhe-massagem').style.display === 'none' ? 'block' : 'none'">Ver Valores</button>
+      <div id="detalhe-massagem" style="display:none; margin-top:10px;">
+        <p><b>R$ 150,00</b> - 60 min</p>
+        <p>Massagem para relaxar corpo e mente.</p>
+      </div>
+    </div>
 
-  <div id="caixa-valor" style="display:none; text-align:center; margin-top:20px;">
-    <h3 id="titulo-procedimento"></h3>
-    <p id="descricao-procedimento"></p>
-    <input id="input-valor" placeholder="Novo valor">
-    <input id="input-duracao" placeholder="Duração">
-    <button onclick="salvarValor()">Salvar</button>
-    <p id="mensagem-salvo"></p>
   </div>
 </section>
 
