@@ -95,42 +95,18 @@ Agende também pelo WhatsApp:<br>
       </div>
     </section>
   </main>
-  <footer>
-    © 2026 EstéticaCare - Projeto Integrador II</footer>
-  <script src="js/script.js"></script>
-<script>
-let procedimentoAtual = "";
-const dados = {
-  limpeza: { titulo: "Limpeza de Pele", descricao: "Limpeza profunda, extração e hidratação.", valor: 120, duracao: 60 },
-  harmonizacao: { titulo: "Harmonização Facial", descricao: "Realce dos traços e simetria facial.", valor: 350, duracao: 90 },
-  massagem: { titulo: "Massagem Relaxante", descricao: "Alívio de tensão e relaxamento total.", valor: 150, duracao: 50 }
-};
-function abrirProcedimento(tipo) {
-  procedimentoAtual = tipo;
-  document.getElementById("caixa-valor").style.display = "block";
-  document.getElementById("titulo-procedimento").innerText = dados[tipo].titulo;
-  document.getElementById("descricao-procedimento").innerText = dados[tipo].descricao;
-  document.getElementById("input-valor").value = dados[tipo].valor;
-  document.getElementById("input-duracao").value = dados[tipo].duracao;
-  document.getElementById("mensagem-salvo").innerText = "";
-}
-function salvarValor() {
-  let novoValor = document.getElementById("input-valor").value;
-  let novaDuracao = document.getElementById("input-duracao").value;
-  dados[procedimentoAtual].valor = novoValor;
-  dados[procedimentoAtual].duracao = novaDuracao;
-  document.getElementById("mensagem-salvo").innerText = "Valor salvo! " + dados[procedimentoAtual].titulo + " - R$ " + novoValor + " - " + novaDuracao + " min";
-}
-function fecharCaixa() {
-  document.getElementById("caixa-valor").style.display = "none";
-}
-</script>
+
 <section id="cadastro">
   <h2>Cadastrar Cliente</h2>
   <input type="text" placeholder="Nome completo">
   <input type="tel" placeholder="WhatsApp">
   <input type="text" placeholder="CPF">
   <button>Salvar Cadastro</button>
- </section>
-  </body>
+</section>
+
+<footer>© 2026 EstéticaCare - Projeto Integrador II</footer>
+</footer>
+<script src="js/script.js"></script>
+</body>
 </html>
+  
