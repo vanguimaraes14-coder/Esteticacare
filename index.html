@@ -21,9 +21,12 @@
   </header>
   <div id="box-cadastro" style="display:none; max-width:500px; margin:20px auto; padding:20px; background:#FFF5F7; border-radius:15px;">
   <h2 style="text-align:center; color:#C65D7B;">Cadastrar Cliente</h2>
-  <input placeholder="Digite seu nome" style="width:100%; padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ddd;"><br>
-  <input placeholder="Digite seu email" style="width:100%; padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ddd;"><br>
-  <button style="width:100%; padding:12px; background:#E87A9D; color:white; border:none; border-radius:8px; margin-top:10px;">Salvar Cliente</button>
+  <input id="nomeCliente" placeholder="Digite seu nome" style="width:100%; padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ddd;"><br>
+<input id="emailCliente" placeholder="Digite seu email" style="width:100%; padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ddd;"><br>
+<input id="sessoesCliente" type="number" placeholder="Quantas sessões agendadas?" style="width:100%; padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ddd;"><br>
+<input id="faltasCliente" type="number" placeholder="Quantas faltas?" style="width:100%; padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ddd;"><br>
+<button onclick="salvarCliente()" style="width:100%; padding:12px; background:#E87A9D; color:white; border:none; border-radius:8px; margin-top:10px;">Salvar Cliente</button>
+  
   <button onclick="abreFecha('box-cadastro')" style="width:100%; padding:10px; background:#ccc; border:none; border-radius:8px; margin-top:5px;">Fechar ✕</button>
 </div>
 
@@ -147,6 +150,27 @@ function abreFecha(id) {
     box.style.display = 'block';
   } else {
     box.style.display = 'none';
+  }
+}
+</script>
+  <script>
+function salvarCliente(){
+  var nome = document.getElementById('nomeCliente').value;
+  var email = document.getElementById('emailCliente').value.toLowerCase();
+  var sessoes = document.getElementById('sessoesCliente').value;
+  var faltas = document.getElementById('faltasCliente').value;
+  if(!nome || !email){ alert('Preencha nome e email!'); return; }
+  localStorage.setItem('cliente_'+email, JSON.stringify({nome:nome, sessoes:sessoes||0, faltas:faltas||0}));
+  alert('Cliente '+nome+' salva! Sessoes: '+sessoes+' Faltas: '+faltas);
+}
+function mostrarTratamento(){
+  var email = prompt('Digite seu email para ver seu tratamento:');
+  if(!email) return;
+  var dados = JSON.parse(localStorage.getItem('cliente_'+email.toLowerCase()));
+  if(dados){
+    alert(dados.nome+', seu tratamento esta agendado! \nSessoes agendadas: '+dados.sessoes+'\nFaltas: '+dados.faltas);
+  } else {
+    alert('Cliente nao encontrada. Cadastre primeiro!');
   }
 }
 </script>
