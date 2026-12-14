@@ -101,8 +101,26 @@ Agende também pelo WhatsApp:<br>
 </a>
 </p>
     </section>
+<section id="tratamento">
+<h2>Meu Tratamento</h2>
+<p>Digite seu nome para ver seu tratamento:</p>
+<input type="text" id="nomeTratamento" placeholder="Digite seu nome">
+<button onclick="verTratamento()">Ver Meu Tratamento</button>
+<div id="resultadoTratamento"></div>
+</section>
 
-
+<script>
+function verTratamento() {
+  var nome = document.getElementById('nomeTratamento').value;
+  var div = document.getElementById('resultadoTratamento');
+  if (nome == "") {
+    div.innerHTML = "Digite seu nome primeiro!";
+  } else {
+    div.innerHTML = "<br><b>" + nome + "</b>, seu tratamento está agendado! 💖<br>Te esperamos na EstéticaCare!";
+  }
+}
+</script> 
+<section id="agendamento">
 
 
 <footer>© 2026 EstéticaCare - Projeto Integrador II</footer>
