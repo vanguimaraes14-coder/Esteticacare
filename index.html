@@ -171,17 +171,7 @@ function salvarCliente(){
   document.getElementById('nomeCliente').value = '';
   document.getElementById('emailCliente').value = '';
 }
-function mostrarTratamento(){
-  var email = prompt('Digite seu email para ver seu tratamento:');
-  if(!email) return;
-  var dados = JSON.parse(localStorage.getItem('cliente_'+email.toLowerCase()));
-  if(dados){
-    alert(dados.nome+', seu tratamento esta agendado! \nSessoes agendadas: '+dados.sessoes+'\nFaltas: '+dados.faltas);
-  } else {
-    alert('Cliente nao encontrada. Cadastre primeiro!');
-  }
-}
-</script>
+  </script>
 </body>   
 </html>
   
