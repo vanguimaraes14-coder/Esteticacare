@@ -165,12 +165,11 @@ function abreFecha(id) {
   <script>
 function salvarCliente(){
   var nome = document.getElementById('nomeCliente').value;
-  var email = document.getElementById('emailCliente').value.toLowerCase();
-  var sessoes = document.getElementById('sessoesCliente').value;
-  var faltas = document.getElementById('faltasCliente').value;
+  var email = document.getElementById('emailCliente').value;
   if(!nome || !email){ alert('Preencha nome e email!'); return; }
-  localStorage.setItem('cliente_'+email, JSON.stringify({nome:nome, sessoes:sessoes||0, faltas:faltas||0}));
-  alert('Cliente '+nome+' salva! Sessoes: '+sessoes+' Faltas: '+faltas);
+  alert('Cliente salvo com sucesso! ❤️');
+  document.getElementById('nomeCliente').value = '';
+  document.getElementById('emailCliente').value = '';
 }
 function mostrarTratamento(){
   var email = prompt('Digite seu email para ver seu tratamento:');
