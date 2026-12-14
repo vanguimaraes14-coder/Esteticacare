@@ -108,7 +108,16 @@ Agende também pelo WhatsApp:<br>
 <h2 style="color:#E87A9D;">Meu Tratamento</h2>
 <input id="nomeTratamento" placeholder="Digite seu nome">
 <input id="emailTratamento" placeholder="Digite seu e-mail">
-<button onclick="verTratamento()">Ver Meu Tratamento</button>
+<button onclick="verTratamento()">Ver Meu Tratamento</button><p>Sessões agendadas: <input id="totalSessoes" type="number" placeholder="Ex: 10"></p>
+<p>Sessões já feitas: <input id="feitasSessoes" type="number" placeholder="Ex: 7"></p><script>
+function verTratamento(){
+  var total = Number(document.getElementById('totalSessoes').value);
+  var feitas = Number(document.getElementById('feitasSessoes').value);
+  var faltam = total - feitas;
+  var nome = document.getElementById('nomeTratamento').value;
+  document.getElementById('resultadoTratamento').innerHTML = nome + ', seu tratamento está agendado! <br>Sessões agendadas: ' + total + '<br>Sessões que faltam: ' + faltam;
+}
+</script>
 <div id="resultadoTratamento"></div>
 <br>
 <button onclick="fecharTratamento()">Fechar ✖</button>
