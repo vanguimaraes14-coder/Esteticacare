@@ -16,9 +16,16 @@
       <a href="#procedimentos">Procedimentos</a>
       <a href="#agendamento">Agendamento</a>
       <a href="#tratamento">Meu Tratamento</a>
-      <a href="#cadastro">Cadastrar Cliente</a>
+    <a href="#" onclick="abreFecha('box-cadastro'); return false;">Cadastrar Cliente</a>
     </nav>
   </header>
+  <div id="box-cadastro" style="display:none; max-width:500px; margin:20px auto; padding:20px; background:#FFF5F7; border-radius:15px;">
+  <h2 style="text-align:center; color:#C65D7B;">Cadastrar Cliente</h2>
+  <input placeholder="Digite seu nome" style="width:100%; padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ddd;"><br>
+  <input placeholder="Digite seu email" style="width:100%; padding:10px; margin:5px 0; border-radius:8px; border:1px solid #ddd;"><br>
+  <button style="width:100%; padding:12px; background:#E87A9D; color:white; border:none; border-radius:8px; margin-top:10px;">Salvar Cliente</button>
+  <button onclick="abreFecha('box-cadastro')" style="width:100%; padding:10px; background:#ccc; border:none; border-radius:8px; margin-top:5px;">Fechar ✕</button>
+</div>
 
   <main id="inicio">
    <section class="hero" style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%;">
@@ -132,17 +139,22 @@ Agende também pelo WhatsApp:<br>
   
 </section>
 
-<section id="cadastro">
-  <h2 style="color:#C65D7B; text-align:center;">Cadastrar Cliente</h2>
-  <input type="text" placeholder="Nome completo">
-  <input type="tel" placeholder="WhatsApp">
-  <input type="text" placeholder="CPF">
-  <button>Salvar Cadastro</button>
-</section>
+
 
 <footer>© 2026 EstéticaCare - Projeto Integrador II</footer>
-</footer>
+
 <script src="js/script.js"></script>
-</body>
+
+   <script>
+function abreFecha(id) {
+  var box = document.getElementById(id);
+  if (box.style.display === 'none' || box.style.display === '') {
+    box.style.display = 'block';
+  } else {
+    box.style.display = 'none';
+  }
+}
+</script>
+</body>   
 </html>
   
