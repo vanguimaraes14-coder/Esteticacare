@@ -113,8 +113,12 @@ Agende também pelo WhatsApp:<br>
 
 <script>
 function mostrarTratamento() {
-  document.getElementById('tratamento').style.display = 'block';
-  
+  var t = document.getElementById('tratamento');
+  if (t.style.display === 'block') {
+    t.style.display = 'none';
+  } else {
+    t.style.display = 'block';
+  }
 }
 function fecharTratamento() {
   document.getElementById('tratamento').style.display = 'none';
