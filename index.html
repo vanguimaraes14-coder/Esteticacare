@@ -141,7 +141,7 @@ function verTratamento() {
   if (nome == "") {
     div.innerHTML = "Digite seu nome primeiro!";
   } else {
-    div.innerHTML = "<br><b>" + nome + "</b>, seu tratamento está agendado! 💖<br>Te esperamos na EstéticaCare!";
+    div.innerHTML = "<br><b>" + nome + "</b>, seu tratamento está agendado! <br>Te esperamos na EstéticaCare!";
   }
 }
 </script>
@@ -167,7 +167,7 @@ function salvarCliente(){
   var nome = document.getElementById('nomeCliente').value;
   var email = document.getElementById('emailCliente').value;
   if(!nome || !email){ alert('Preencha nome e email!'); return; }
-  alert('Cliente salvo com sucesso! ❤️');
+  alert('Cliente salvo com sucesso! ');
   document.getElementById('nomeCliente').value = '';
   document.getElementById('emailCliente').value = '';
 }
